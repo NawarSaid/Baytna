@@ -35,7 +35,7 @@ const Register = () => {
             setLoading(true);
 
             const response = await axios.post(
-                "http://localhost:3001/registerUser",
+                `${process.env.REACT_APP_API_URL}/registerUser`,
                 {
                     name: name,
                     email: email,
