@@ -46,7 +46,7 @@ const MyRequests = () => {
 
         try {
             const response = await axios.get(
-                `http://localhost:3001/getServiceRequests/${user._id}`
+                `${process.env.REACT_APP_API_URL}/getServiceRequests/${user._id}`
             );
 
             dispatch(setRequests(response.data.requests));
@@ -92,7 +92,7 @@ const MyRequests = () => {
             setSaving(true);
 
             const response = await axios.put(
-                `http://localhost:3001/updateServiceRequest/${editingId}`,
+                `${process.env.REACT_APP_API_URL}/updateServiceRequest/${editingId}`,
                 editForm
             );
 
@@ -123,7 +123,7 @@ const MyRequests = () => {
 
         try {
             await axios.delete(
-                `http://localhost:3001/deleteServiceRequest/${id}`
+                `${process.env.REACT_APP_API_URL}/deleteServiceRequest/${id}`
             );
 
             dispatch(deleteRequest(id));
